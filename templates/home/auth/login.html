@@ -1,0 +1,14 @@
+{% extends "home/auth/base_auth.html" %}
+
+{% block title %}Log in | HTL Team{% endblock %}
+{% block auth_title %}Log in{% endblock %}
+
+{% block auth_content %}
+  <form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    {% include "includes/_form_fields.html" %}
+    <button class="btn btn-primary w-100">Log in</button>
+  </form>
+  <p class="mt-3 mb-0">No account? <a href="{% url 'users:register' %}">Sign up</a></p>
+{% endblock %}
