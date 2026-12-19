@@ -1,12 +1,12 @@
-# HTL Team : base de projet Django
+# HTL Team: Django starter project
 
-Base générique préparée avant l'Impact Challenge du 21 décembre 2026. Elle contient les comptes utilisateurs, une page d'accueil et un dashboard vide. Le code propre au sujet sera ajouté le jour J, après 9h.
+Generic starter prepared before the Impact Challenge on 21 December 2026. It contains user accounts, a home page and an empty dashboard. Code specific to the challenge topic will be added on the day, after 9am.
 
-## Installation
+## Setup
 
-Il faut **Python 3.10 à 3.13** et **git**. Faites l'installation avant le jour J : les bibliothèques sont lourdes et le Wi-Fi sur place peut être lent.
+You need **Python 3.10 to 3.13** and **git**. Do the setup before the day: the libraries are large and the Wi-Fi on site may be slow.
 
-Récupérez le projet (dépôt git ou copie du dossier), puis ouvrez un terminal dans le dossier qui contient `manage.py`.
+Get the project (git repository or a copy of the folder), then open a terminal in the folder that contains `manage.py`.
 
 **Linux / macOS**
 
@@ -30,91 +30,97 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Si PowerShell bloque l'activation, lancez d'abord `Set-ExecutionPolicy -Scope Process RemoteSigned`.
+If PowerShell blocks the activation, first run `Set-ExecutionPolicy -Scope Process RemoteSigned`.
 
-Ouvrez ensuite http://127.0.0.1:8000/ et créez un compte avec « Sign up ». Pour accéder à l'administration, créez un compte admin avec `python manage.py createsuperuser`.
+Then open http://127.0.0.1:8000/ and create an account with "Sign up". To use the admin site, create an admin account with `python manage.py createsuperuser`.
 
-Si vous copiez le dossier par clé USB, ne copiez pas `.venv` : il ne fonctionne que sur la machine où il a été créé.
+If you copy the folder with a USB stick, do not copy `.venv`: it only works on the machine where it was created.
 
 ## Pages
 
-| URL | Contenu | Accès |
+| URL | Content | Access |
 |---|---|---|
-| `/` | Accueil | Public |
-| `/accounts/register/` | Inscription | Public |
-| `/accounts/login/` | Connexion | Public |
-| `/dashboard/` | Dashboard | Connecté |
-| `/admin/` | Administration Django | Admin |
+| `/` | Home | Public |
+| `/accounts/register/` | Sign up | Public |
+| `/accounts/login/` | Log in | Public |
+| `/dashboard/` | Dashboard | Logged-in users |
+| `/admin/` | Django admin | Admins |
 
 ## Architecture
 
 ```text
 htl-project/
-├── config/              Réglages (settings.py) et URLs principales
-├── core/                Application principale : accueil, dashboard
-│   ├── views/           Un fichier par vue ou par fonctionnalité
-│   ├── models.py        Modèles de données (vide pour l'instant)
+├── config/              Settings (settings.py) and main URLs
+├── core/                Main app: home, dashboard
+│   ├── views/           One file per view or feature
+│   ├── models.py        Data models (empty for now)
 │   ├── urls.py
 │   └── tests.py
-├── users/               Comptes : modèle User, formulaires, connexion
+├── users/               Accounts: User model, forms, login
 │   ├── views/
 │   ├── forms.py
 │   ├── models.py
 │   ├── urls.py
 │   └── tests.py
 ├── templates/
-│   ├── includes/        Messages et champs de formulaire, partagés
-│   ├── home/            Pages publiques, et auth/ pour la connexion
-│   ├── dashboard/       Pages de l'espace connecté
-│   └── emails/          Base des emails
+│   ├── includes/        Shared messages and form fields
+│   ├── home/            Public pages, with auth/ for login and sign-up
+│   ├── dashboard/       Pages for logged-in users
+│   └── emails/          Base email template
 ├── static/
-│   ├── css/main.css     Nos styles
-│   └── vendor/          Bootstrap, Bootstrap Icons, Chart.js (hors ligne)
-├── .env.example         Modèle de configuration locale
-├── requirements.txt     Dépendances Python
+│   ├── css/main.css     Our styles
+│   └── vendor/          Bootstrap, Bootstrap Icons, Chart.js (offline)
+├── .env.example         Template for the local configuration
+├── requirements.txt     Python dependencies
 └── manage.py
 ```
 
-Trajet d'une requête : `config/urls.py` → `urls.py` de l'application → vue → modèle si besoin → template.
+Path of a request: `config/urls.py` → the app's `urls.py` → view → model if needed → template.
 
-## Ajouter une page
+## Database
 
-1. Créez la vue dans `core/views/`, par exemple `example_view.py`.
-2. Ajoutez son URL dans `core/urls.py`.
-3. Créez son template. Il commence par `{% extends "dashboard/base.html" %}` (espace connecté) ou `{% extends "home/base.html" %}` (page publique).
-4. Pour l'espace connecté, ajoutez `LoginRequiredMixin` à la vue et un lien dans `templates/dashboard/includes/_sidebar.html`.
+The project uses SQLite, configured under `DATABASES` in `config/settings.py`. There is no server to install: `python manage.py migrate` creates the `db.sqlite3` file.
 
-Chart.js est déjà chargé dans le dashboard. Placez vos scripts dans `{% block extra_js %}`.
+This file is not in git, so each machine has its own data. Only the table structure is shared, through the migration files. Always commit new migrations.
 
-## Commandes utiles
+## Adding a page
 
-| Besoin | Commande |
+1. Create the view in `core/views/`, for example `example_view.py`.
+2. Add its URL to `core/urls.py`.
+3. Create its template. Start it with `{% extends "dashboard/base.html" %}` (logged-in pages) or `{% extends "home/base.html" %}` (public pages).
+4. For logged-in pages, add `LoginRequiredMixin` to the view and a link in `templates/dashboard/includes/_sidebar.html`.
+
+Chart.js is already loaded in the dashboard. Put your scripts in `{% block extra_js %}`.
+
+## Useful commands
+
+| When | Command |
 |---|---|
-| Après une modification de `models.py` | `python manage.py makemigrations` puis `python manage.py migrate` |
-| Après avoir récupéré le code des autres | `pip install -r requirements.txt` puis `python manage.py migrate` |
-| Lancer les tests | `python manage.py test` |
-| Après l'ajout d'une bibliothèque | `pip freeze > requirements.txt` |
+| After changing `models.py` | `python manage.py makemigrations`, then `python manage.py migrate` |
+| After pulling the team's code | `pip install -r requirements.txt`, then `python manage.py migrate` |
+| To run the tests | `python manage.py test` |
+| After installing a new library | `pip freeze > requirements.txt` |
 
-## Travailler à trois
+## Working as a team
 
-- Une branche par fonctionnalité : `git switch -c nom-fonctionnalite`.
-- De petits commits, fusionnés souvent dans `main`.
-- Prévenez l'équipe avant de modifier `models.py` ou `settings.py`, pour éviter les conflits.
-- Ne commitez jamais `.env` ni `db.sqlite3`.
+- One branch per feature: `git switch -c feature-name`.
+- Make small commits and merge into `main` often.
+- Tell the team before changing `models.py` or `settings.py`, to avoid conflicts.
+- Never commit `.env` or `db.sqlite3`.
 
-## Ressources utilisées
+## Resources used
 
-Le règlement demande de lister les bibliothèques, les ressources et les assistants IA. Complétez cette liste le jour J. Chaque membre doit pouvoir expliquer le code.
+The rules require us to list libraries, resources and AI assistants. Complete this list on the day. Every team member must be able to explain the code.
 
-| Ressource | Usage |
+| Resource | Use |
 |---|---|
-| Django | Framework web |
-| Django REST Framework | API (installé, pas encore utilisé) |
-| pandas, openpyxl | Données et fichiers Excel (installés, pas encore utilisés) |
-| scikit-learn | Machine learning (installé, pas encore utilisé) |
-| requests | Appels HTTP (installé, pas encore utilisé) |
-| Pillow | Images (installé, pas encore utilisé) |
-| python-dotenv | Lecture du fichier `.env` |
-| Bootstrap 5.3.3, Bootstrap Icons 1.13.2 | Interface et icônes |
-| Chart.js 4.6.3 | Graphiques (chargé, pas encore utilisé) |
-| Claude Code (assistant IA) | Aide à l'écriture de cette base et de ce README |
+| Django | Web framework |
+| Django REST Framework | API (installed, not used yet) |
+| pandas, openpyxl | Data and Excel files (installed, not used yet) |
+| scikit-learn | Machine learning (installed, not used yet) |
+| requests | HTTP calls (installed, not used yet) |
+| Pillow | Images (installed, not used yet) |
+| python-dotenv | Reads the `.env` file |
+| Bootstrap 5.3.3, Bootstrap Icons 1.13.2 | Interface and icons |
+| Chart.js 4.6.3 | Charts (loaded, not used yet) |
+| Claude Code (AI assistant) | Helped write this starter and this README |
