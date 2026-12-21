@@ -175,3 +175,20 @@ body {
 }
 .ai-button { background: var(--game-ai); border-color: var(--game-ai); color: #fff; font-weight: 700; }
 .ai-button:hover { background: #59359a; color: #fff; }
+
+/* --- Keyboard use: every button shows a clear outline when reached with Tab --- */
+.btn:focus-visible,
+.district-card:focus-visible {
+  outline: 3px solid #212529;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #fff;   /* white halo so the outline stays visible on dark and coloured backgrounds */
+}
+
+/* --- Motion: short colour fades only, and none for people who ask for less motion --- */
+@media (prefers-reduced-motion: no-preference) {
+  .district-card,
+  .centre-card,
+  .btn {
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+  }
+}
