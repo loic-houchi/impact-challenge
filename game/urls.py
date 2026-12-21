@@ -7,6 +7,10 @@ app_name = "game"
 
 urlpatterns = [
     path("", views.PlayView.as_view(), name="play"),
-    # TODO step 2: new game, toggle district, toggle centre, next hour
-    # TODO step 3: toggle AI auto-mode, show AI advice
+    # Player actions (POST forms)
+    path("new/", views.NewGameView.as_view(), name="new"),
+    path("district/<str:key>/", views.ToggleDistrictView.as_view(), name="toggle_district"),
+    path("centre/<str:key>/", views.ToggleCentreView.as_view(), name="toggle_centre"),
+    path("next/", views.NextHourView.as_view(), name="next_hour"),
+    # TODO step 3: apply_advice, toggle_auto
 ]

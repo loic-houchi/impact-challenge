@@ -88,9 +88,13 @@ class GameState:
 
     # --- Information -------------------------------------------------------
 
+    def current_day(self):
+        """Day to display: after the last night of a won game, stay on the last day."""
+        return min(self.day, self.num_days)
+
     def capacity(self):
         """Grid capacity (MW) of the current day."""
-        return config.CAPACITY_MW[self.day - 1]
+        return config.CAPACITY_MW[self.current_day() - 1]
 
     def working_centres(self):
         """Open centres whose district is powered (only those use power and help)."""
