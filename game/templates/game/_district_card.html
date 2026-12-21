@@ -14,22 +14,26 @@
       </span>
     </span>
 
-    {# Details. The hospital has no population and no points, so it shows its warning instead. #}
+    {# Two fixed lines of details. The hospital has no population and no points, so it shows its warning instead. #}
     <span class="district-details">
-      {% if district.critical %}
-        <span class="fw-semibold">Critical - do not cut</span>
-      {% else %}
-        <span>{{ district.population }} people</span>
-        <span>+{{ district.points }} pts/h</span>
-      {% endif %}
-      <span>Last hour: {% if district.last_demand is not None %}{{ district.last_demand }} MW{% else %}&mdash;{% endif %}</span>
+      {# Line 1: who lives here, and the fairness badge on the right (orange from 2 hours cut, red from 4). #}
+      <span class="d-flex justify-content-between align-items-center gap-2">
+        {% if district.critical %}
+          <span class="fw-semibold">Critical - do not cut</span>
+        {% else %}
+          <span>{{ district.population }} people &middot; {{ district.base_mw }} MW base</span>
+        {% endif %}
+        {% if district.hours_cut >= 4 %}
+          <span class="badge text-bg-danger">Protesting!</span>
+        {% elif district.hours_cut >= 2 %}
+          <span class="badge text-bg-warning">Cut for {{ district.hours_cut }} h</span>
+        {% endif %}
+      </span>
+      {# Line 2: what it earns, and what it used last hour. #}
+      <span>
+        {% if district.critical %}{{ district.base_mw }} MW base{% else %}+{{ district.points }} pts/h{% endif %}
+        &middot; Last hour: {% if district.last_demand is not None %}{{ district.last_demand }} MW{% else %}&mdash;{% endif %}
+      </span>
     </span>
-
-    {# Fairness badges: orange from 2 hours cut, red from 4 hours (the district is protesting). #}
-    {% if district.hours_cut >= 4 %}
-      <span class="badge text-bg-danger district-badge">Protesting!</span>
-    {% elif district.hours_cut >= 2 %}
-      <span class="badge text-bg-warning district-badge">Cut for {{ district.hours_cut }} h</span>
-    {% endif %}
   </button>
 </form>

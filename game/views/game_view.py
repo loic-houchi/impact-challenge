@@ -87,6 +87,7 @@ def build_context(state, auto_mode=False):
                 "name": district["name"],
                 "population": district["population"],
                 "points": district["population"] // config.PEOPLE_PER_POINT,
+                "base_mw": district["base_mw"],  # size of the district (base demand), shown on its card
                 "last_demand": state.last_demand[key] if state.last_demand else None,
                 "powered": state.powered[key],
                 "critical": district["critical"],
