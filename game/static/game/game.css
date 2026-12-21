@@ -62,6 +62,44 @@ body {
   padding: 0.25rem 0.6rem;
 }
 
+/* --- District cards (C2) --- */
+.district-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 110px;             /* compact: the gauge and centres must fit below on 768 px */
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.5rem;
+  text-align: left;
+  color: inherit;
+}
+
+.district-card:hover { filter: brightness(0.96); }
+.district-card:focus-visible { outline: 3px solid #212529; outline-offset: 2px; }
+
+.district-card.is-critical { border-width: 4px !important; }
+
+.district-name { font-weight: 700; font-size: 1.05rem; line-height: 1.2; }
+.district-state { font-weight: 800; font-size: 1.25rem; line-height: 1; }
+
+.district-details {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.75rem;
+  font-size: 0.95rem;
+  color: #343a40;
+}
+
+/* Badge sits in the bottom right corner of the card. */
+.district-badge {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.5rem;
+  font-size: 0.85rem;
+}
+
 /* --- Temporary boxes, removed as the next phases fill the page --- */
 .placeholder-box {
   border: 2px dashed #adb5bd;
