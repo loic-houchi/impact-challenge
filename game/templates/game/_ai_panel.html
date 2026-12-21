@@ -1,0 +1,37 @@
+{# C7 AI advisor panel. Everything shown here is computed by the engine; the template only displays it. #}
+<div class="ai-panel">
+  <div class="ai-title"><i class="bi bi-robot"></i> AI advisor</div>
+
+  {% if advice %}
+    <div class="ai-forecast">Forecast: {{ advice.forecast }} MW &plusmn; {{ advice.margin }}</div>
+    <div class="small text-secondary">Capacity {{ advice.capacity }} MW</div>
+
+    <div class="fw-semibold mt-2">Proposed cuts</div>
+    {% if advice.cuts %}
+      <ul class="ai-cuts">
+        {% for name in advice.cuts %}<li>{{ name }}</li>{% endfor %}
+      </ul>
+    {% else %}
+      <p class="mb-1">No cuts needed</p>
+    {% endif %}
+
+    {# S2: the full explanation of why the AI decided. It scrolls inside the panel if it is long. #}
+    <div class="fw-semibold">Why</div>
+    <div class="ai-explanation">{{ advice.explanation }}</div>
+
+    <form method="post" action="{% url 'game:apply_advice' %}" class="mt-2">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-lg w-100 ai-button">Apply AI plan</button>
+    </form>
+  {% else %}
+    <p class="text-secondary">No advice available.</p>
+  {% endif %}
+
+  {# Auto mode: when on, the AI sets the cuts before every hour. The state is a word, not only a colour. #}
+  <form method="post" action="{% url 'game:toggle_auto' %}" class="mt-2">
+    {% csrf_token %}
+    <button type="submit" class="btn w-100 {% if auto_mode %}btn-dark{% else %}btn-outline-dark{% endif %}">
+      <i class="bi bi-robot"></i> Auto mode: {% if auto_mode %}ON{% else %}OFF{% endif %}
+    </button>
+  </form>
+</div>

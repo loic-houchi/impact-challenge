@@ -7,9 +7,10 @@
     <span class="stat-value">{{ day }}/{{ num_days }}</span>
   </div>
 
+  {# After the last hour the engine resets the clock, so a finished game shows a word instead of an hour. #}
   <div class="stat">
     <span class="stat-label">Hour</span>
-    <span class="stat-value">{{ hour }}:00</span>
+    <span class="stat-value">{% if finished %}Finished{% else %}{{ hour }}:00{% endif %}</span>
   </div>
 
   {% if is_heat_hour %}

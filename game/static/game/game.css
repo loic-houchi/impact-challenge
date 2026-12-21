@@ -149,11 +149,29 @@ body {
 .end-stars { font-size: 3rem; color: #f5b301; line-height: 1.2; }
 .end-score { font-size: 1.75rem; font-weight: 700; margin-top: 0.75rem; }
 
-/* --- Temporary boxes, removed as the next phases fill the page --- */
-.placeholder-box {
-  border: 2px dashed #adb5bd;
+/* --- AI advisor panel (C7): light purple so it reads as separate from the game --- */
+.ai-panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--game-ai-bg);
+  border: 2px solid var(--game-ai);
   border-radius: 0.5rem;
-  padding: 2rem;
-  color: #495057;
-  height: 100%;
+  padding: 0.8rem 1rem;
+  /* never taller than the screen below the top bar: the explanation scrolls instead of the page */
+  max-height: calc(100vh - 100px);
 }
+.ai-title { font-weight: 800; font-size: 1.25rem; color: var(--game-ai); }
+.ai-forecast { font-weight: 700; font-size: 1.35rem; }
+.ai-cuts { margin: 0.2rem 0; padding-left: 1.2rem; }
+.ai-explanation {
+  flex: 1 1 auto;
+  min-height: 4rem;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #d9c9ee;
+  border-radius: 0.4rem;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.95rem;
+}
+.ai-button { background: var(--game-ai); border-color: var(--game-ai); color: #fff; font-weight: 700; }
+.ai-button:hover { background: #59359a; color: #fff; }
