@@ -69,7 +69,7 @@ The AI advisor (`game/engine/predictor.py`) combines **prediction** and **planni
 1. **Forecast (statistical time series).** For each district, the AI learns a demand *level* for the day: each observed demand is divided by the daily profile of its hour, then averaged, so the noise cancels out as the day goes on. Forecast = level × profile of the coming hour. At 12:00 no hour of the day is known yet, so the AI uses yesterday's level × the heatwave trend (yesterday / the day before).
 2. **Adaptive safety margin.** Margin = 2 × the mean absolute error of the AI's own past forecasts. When the AI is often wrong, it becomes more careful.
 3. **Planning (exhaustive search).** The AI tries every plan: 32 ways to cut the 5 districts × 4 ways to open the 2 cooling centres. It keeps the plan with the most points (population, fairness penalties, cooling bonus) whose forecast load stays under *capacity − margin*. The hospital is never cut. 128 plans take under a millisecond.
-4. **Explanation (S2).** The page shows why, for example: *"Forecast 14:00: 93 MW ± 3.8, capacity 87 MW. I cut Mile 17 (20 MW, -20 pts): the cheapest way to stay under 83 MW. I restore Great Soppo for fairness. Heat hour: I open Molyko school, Buea Town church (+10 pts each)."*
+4. **Explanation (S2).** The page shows why, for example: *"Forecast 14:00: 93 MW, capacity 87 MW. I cut Mile 17 (20 MW, -20 pts): the cheapest way to stay under 83 MW. I restore Great Soppo for fairness (the penalty grows each hour). Heat hour: I open Molyko school, Buea Town church (+10 pts each)."*
 
 | | |
 |---|---|
@@ -103,7 +103,7 @@ Why the greedy baseline fails: demand rises during the afternoon and the evening
 | Member | Role |
 |---|---|
 | Loic | Game engine and rules, AI advisor, baselines and evaluation, Django views and URLs, tests, README |
-| Nadine | User interface: page layout, district map, gauge, cooling centres, AI panel, end screen (`game/templates/`, `game/static/`) |
+| Nadine | User interface: page layout, district cards, gauge, cooling centres, AI panel, end screen (`game/templates/`, `game/static/`), template tests (`game/tests/test_templates.py`) |
 
 Work rules: one branch per feature, small commits, merge into `main` often. Tell the other person before changing `game/views/`, `urls.py` or `config/settings.py`. Never commit `.env` or `db.sqlite3`.
 
@@ -119,6 +119,7 @@ Detailed requirements and checklist: [docs/requirements.md](docs/requirements.md
 | Bootstrap 5.3.3 | MIT | Page layout |
 | Bootstrap Icons 1.13.2 | MIT | Icons |
 | Pre-trained models | – | None: the AI is our own code (statistics + search) |
+| Assets (images, sounds) | – | None: the interface uses only Bootstrap and Bootstrap Icons |
 | Django documentation | BSD-3-Clause | Tutorial reference for class-based views and sessions |
 | Claude Code (Anthropic) | – | AI coding assistant: helped write the engine, AI, tests and documents; every part was reviewed and can be explained by the team |
 
@@ -135,7 +136,7 @@ Detailed requirements and checklist: [docs/requirements.md](docs/requirements.md
 **Logging and automation.**
 
 - Logging (`game` logger, settings in `config/settings.py`): every player action, every AI decision with its explanation, and the result of every hour are written to the terminal, so a game can be replayed and debugged from the log.
-- Continuous integration (GitHub Actions): on every push, GitHub installs the project, runs the 39 tests and the AI evaluation.
+- Continuous integration (GitHub Actions): on every push, GitHub installs the project, runs the 72 tests and the AI evaluation.
 
 **Limits.**
 
