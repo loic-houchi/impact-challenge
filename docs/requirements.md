@@ -17,7 +17,7 @@ Schedule: code freeze **14:45**, README + diagram ready **15:00**, demo = 4 min 
 | `game/tests/` | Loic | Engine tests |
 | `game/templates/game/` | Nadine | `base.html` (layout), game page, AI panel, end screen |
 | `game/static/game/` | Nadine | CSS (and images) of the game |
-| `game/views.py`, `game/urls.py` | Both | Agree before changing |
+| `game/views/` (class-based), `game/urls.py` | Both | Agree before changing |
 | `README.md` | Both | Final README (step 5) |
 
 Rule: `game/engine/` is pure Python, never `import django` there.

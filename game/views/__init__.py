@@ -1,0 +1,8 @@
+"""Django views (the "V" of MVT), one file per topic, class-based.
+
+Views stay thin: they read the GameState from the session, call the engine,
+save the state back and render the template. No game rules here.
+"""
+from .game_view import PlayView
+
+__all__ = ["PlayView"]

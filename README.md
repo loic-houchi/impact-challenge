@@ -33,7 +33,7 @@ Open http://127.0.0.1:8000/. Controls: *to be completed (step 2)*.
 | `game/engine/simulation.py` | Game state and rules: demand, blackout, score, fairness, cooling centres |
 | `game/engine/predictor.py` | AI advisor: demand forecast, cut plan, explanation |
 | `game/engine/baseline.py` | Rotation strategy used for comparison |
-| `game/views.py`, `game/urls.py` | Django views: read the state from the session, call the engine, render |
+| `game/views/` (`game_view.py`, `ai_view.py`), `game/urls.py` | Class-based Django views: read the state from the session, call the engine, render |
 | `game/templates/game/` | Game page (HTML + Bootstrap) |
 | `game/management/commands/evaluate.py` | Headless evaluation |
 
@@ -54,7 +54,7 @@ Open http://127.0.0.1:8000/. Controls: *to be completed (step 2)*.
 | Loic | Game engine and AI (`game/engine/`, tests, evaluation) |
 | Nadine | Templates and user interface (`game/templates/`, `game/static/`) |
 
-Work rules: one branch per feature, small commits, merge into `main` often. Tell the other person before changing `views.py`, `urls.py` or `config/settings.py`. Never commit `.env` or `db.sqlite3`.
+Work rules: one branch per feature, small commits, merge into `main` often. Tell the other person before changing `game/views/`, `urls.py` or `config/settings.py`. Never commit `.env` or `db.sqlite3`.
 
 Detailed requirements and checklist: [docs/requirements.md](docs/requirements.md). Game rules: [docs/game_rules.pdf](docs/game_rules.pdf).
 
