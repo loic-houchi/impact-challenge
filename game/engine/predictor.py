@@ -159,7 +159,7 @@ def apply_plan(state, plan):
 
 def explain(state, demand, total, margin, best, cut_keys):
     capacity = state.capacity()
-    lines = [f"Forecast {state.hour}:00: {total:.0f} MW ± {margin:.1f}, capacity {capacity} MW."]
+    lines = [f"Forecast {state.hour}:00: {total:.0f} MW, capacity {capacity} MW."]
 
     if not cut_keys:
         lines.append("No cut needed: everything fits under capacity.")
