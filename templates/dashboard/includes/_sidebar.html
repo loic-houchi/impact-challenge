@@ -1,8 +1,0 @@
-<aside class="sidebar bg-dark text-white p-3">
-  <a class="d-block h5 text-white text-decoration-none mb-3" href="{% url 'core:home' %}">HTL Team</a>
-  <nav class="nav nav-pills flex-column">
-    <a class="nav-link {% if request.resolver_match.view_name == 'core:dashboard' %}active{% else %}text-white{% endif %}" href="{% url 'core:dashboard' %}">
-      <i class="bi bi-speedometer2 me-2" aria-hidden="true"></i>Dashboard
-    </a>
-  </nav>
-</aside>

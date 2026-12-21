@@ -15,7 +15,7 @@ Schedule: code freeze **14:45**, README + diagram ready **15:00**, demo = 4 min 
 | `game/engine/baseline.py` | Loic | Rotation strategy (no prediction) |
 | `game/management/commands/evaluate.py` | Loic | `python manage.py evaluate` (AI vs baseline, 20 games) |
 | `game/tests/` | Loic | Engine tests |
-| `game/templates/game/` | Nadine | Game page, AI panel, end screen |
+| `game/templates/game/` | Nadine | `base.html` (layout), game page, AI panel, end screen |
 | `game/static/game/` | Nadine | CSS (and images) of the game |
 | `game/views.py`, `game/urls.py` | Both | Agree before changing |
 | `README.md` | Both | Final README (step 5) |
