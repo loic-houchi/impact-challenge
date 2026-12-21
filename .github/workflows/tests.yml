@@ -1,0 +1,31 @@
+# Continuous integration (requirement S4): on every push and pull request,
+# GitHub installs the project, runs all the tests and the AI evaluation.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Django checks
+        run: python manage.py check
+
+      - name: Tests (engine, AI, baselines, views)
+        run: python manage.py test game
+
+      - name: AI vs baselines evaluation
+        run: python manage.py evaluate

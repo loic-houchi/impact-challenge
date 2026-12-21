@@ -37,6 +37,7 @@ Without a browser: `python -m game.engine.play_terminal --demo` (numbers cut/res
 | `python manage.py runserver` | Play the game |
 | `python manage.py test game` | Run the tests (engine, AI, baselines, views) |
 | `python manage.py evaluate` | AI vs baselines over the same 20 games |
+| `LOG_LEVEL=DEBUG` in `.env` | Shows the AI's forecast for every district in the terminal |
 
 ## Architecture
 
@@ -56,7 +57,8 @@ Without a browser: `python -m game.engine.play_terminal --demo` (numbers cut/res
 | `game/templates/game/` | Game page (HTML + Bootstrap) |
 | `game/management/commands/evaluate.py` | `manage.py evaluate`: prints the AI vs baselines table |
 | `game/tests/` | Tests of the engine, AI, baselines and views (`manage.py test game`) |
-| `config/` | Django settings and root URL |
+| `config/` | Django settings (including logging) and root URL |
+| `.github/workflows/tests.yml` | Continuous integration: GitHub runs the tests and the evaluation on every push |
 
 `game/engine/` is pure Python (no Django import), so it can be tested and evaluated without a browser.
 
@@ -129,6 +131,11 @@ Detailed requirements and checklist: [docs/requirements.md](docs/requirements.md
 - The fairness penalty does not apply to the hospital, which already costs −50 per hour.
 - During a blackout the fairness counters do not change: the whole city is off, not a choice.
 - The game state lives in the Django session (no database tables): a game lasts minutes and does not need to be saved.
+
+**Logging and automation.**
+
+- Logging (`game` logger, settings in `config/settings.py`): every player action, every AI decision with its explanation, and the result of every hour are written to the terminal, so a game can be replayed and debugged from the log.
+- Continuous integration (GitHub Actions): on every push, GitHub installs the project, runs the 39 tests and the AI evaluation.
 
 **Limits.**
 

@@ -44,8 +44,8 @@ Until the engine exists, Nadine can build the page with fake data passed from th
 | M5 | Short README (setup, AI, evaluation, roles, reuse + licences, AI tools, real problem) | ☑ (update controls if the UI changes) |
 | S1 | Clean code, tests for core logic, rising difficulty (days 1→5) | ☑ 39 tests |
 | S2 | Game shows why the AI decided | AI explanation done; to display in the AI panel (Nadine) |
-| S3 | Config separated from code (`config.py`), logging, design notes | Config + design notes in README done; no logging yet |
-| S4 | Automation tools (Claude Code, Django tests) | ☑ |
+| S3 | Config separated from code (`config.py`), logging, design notes | ☑ config.py, logging (`game` logger), design notes in README |
+| S4 | Automation tools (Claude Code, Django tests, GitHub Actions CI) | ☑ |
 | S5 | Interfaces to other systems | optional |
 
 ## Technical spec (summary)

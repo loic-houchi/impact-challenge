@@ -1,10 +1,14 @@
 """Views of the AI advisor (class-based). Owner: Loic."""
+import logging
+
 from django.shortcuts import redirect
 from django.views import View
 
 from game.engine.predictor import advise, apply_plan
 
 from .game_view import AUTO_MODE_KEY, GameActionView
+
+log = logging.getLogger(__name__)
 
 
 class ApplyAdviceView(GameActionView):
@@ -21,4 +25,5 @@ class ToggleAutoModeView(View):
 
     def post(self, request):
         request.session[AUTO_MODE_KEY] = not request.session.get(AUTO_MODE_KEY, False)
+        log.info("auto mode %s", "on" if request.session[AUTO_MODE_KEY] else "off")
         return redirect("game:play")

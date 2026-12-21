@@ -1,6 +1,7 @@
 """`python manage.py evaluate`: compare the AI with the baselines on the same games (M3).
 Owner: Loic.
 """
+import logging
 import time
 
 from django.core.management.base import BaseCommand
@@ -17,6 +18,8 @@ class Command(BaseCommand):
         parser.add_argument("--days", type=int, default=config.NUM_DAYS)
 
     def handle(self, *args, **options):
+        # 3 strategies x 20 games x 60 hours: hide the per-hour logs, keep the table.
+        logging.getLogger("game.engine").setLevel(logging.ERROR)
         games, days = options["games"], options["days"]
         start = time.time()
         results = evaluate(games, days)

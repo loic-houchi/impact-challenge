@@ -13,10 +13,13 @@ The AI only reads what a real operator knows: the history of actual demand
 (state.history) and the public rules (base demand, daily profile, capacity, points).
 It never reads the demand of the coming hour.
 """
+import logging
 from itertools import product
 
 from . import config
 from .simulation import CENTRES_BY_KEY, DISTRICTS_BY_KEY, fairness_penalty
+
+log = logging.getLogger(__name__)  # "game.engine.predictor"
 
 CUTTABLE = [d["key"] for d in config.DISTRICTS if not d["critical"]]  # never the hospital
 
@@ -124,6 +127,10 @@ def advise(state):
                 best = {"rank": rank, "powered": powered, "centres": centres, "load": load, "safe": safe}
 
     cut_keys = [k for k, on in best["powered"].items() if not on]
+    log.debug("forecast day %s %s:00 per district: %s", state.day, state.hour,
+              {k: round(v, 1) for k, v in demand.items()})
+    log.debug("plan: forecast %.1f ± %.1f MW, cut=%s, centres=%s, load %.1f, expected %+d pts",
+              total, margin, cut_keys or "-", best["centres"] or "-", best["load"], best["rank"][1])
     return {
         "hour": state.hour,
         "forecast": round(total, 1),
@@ -141,6 +148,7 @@ def advise(state):
 
 def apply_plan(state, plan):
     """Set the districts and cooling centres as the plan says."""
+    log.info("AI plan applied for %s:00: %s", plan["hour"], plan["explanation"])
     for key, on in plan["powered"].items():
         state.powered[key] = on
     for key in state.centres_open:

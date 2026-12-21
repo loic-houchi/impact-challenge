@@ -6,6 +6,7 @@ Every view follows the same pattern:
   3. save the state back to the session,
   4. show the page (PlayView) or redirect to it (actions).
 """
+import logging
 import random
 
 from django.http import Http404
@@ -17,6 +18,8 @@ from game.engine import config
 from game.engine.predictor import advise, apply_plan
 from game.engine.simulation import CENTRES_BY_KEY, DISTRICTS_BY_KEY, GameState
 
+log = logging.getLogger(__name__)  # "game.views.game_view"
+
 SESSION_KEY = "game_state"
 AUTO_MODE_KEY = "auto_mode"  # True = the AI plays each hour
 
@@ -25,7 +28,9 @@ AUTO_MODE_KEY = "auto_mode"  # True = the AI plays each hour
 
 def new_state(num_days=config.NUM_DAYS):
     """New game with a random seed (the seed is shown, so a game can be replayed)."""
-    return GameState.new(seed=random.randint(1, 9999), num_days=num_days)
+    state = GameState.new(seed=random.randint(1, 9999), num_days=num_days)
+    log.info("new game: seed %s, %s day(s)", state.seed, num_days)
+    return state
 
 
 def load_state(request):
@@ -136,6 +141,7 @@ class ToggleDistrictView(GameActionView):
         if key not in state.powered:
             raise Http404("Unknown district")
         state.toggle_district(key)
+        log.info("player: %s %s", "restores" if state.powered[key] else "cuts", key)
 
 
 class ToggleCentreView(GameActionView):
@@ -143,6 +149,7 @@ class ToggleCentreView(GameActionView):
         if key not in state.centres_open:
             raise Http404("Unknown cooling centre")
         state.toggle_centre(key)
+        log.info("player: %s %s centre", "opens" if state.centres_open[key] else "closes", key)
 
 
 class NextHourView(GameActionView):

@@ -114,3 +114,25 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+# Logging: the game writes what happens (each hour, each AI decision) in the terminal.
+# Level from .env (LOG_LEVEL=DEBUG shows the AI's forecast for every district).
+# During the tests only warnings are shown, to keep the test output readable.
+import sys  # noqa: E402
+
+GAME_LOG_LEVEL = "WARNING" if "test" in sys.argv else os.getenv("LOG_LEVEL", "INFO")
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {
+        "game": {"format": "%(asctime)s %(levelname)-7s %(name)s: %(message)s", "datefmt": "%H:%M:%S"},
+    },
+    "handlers": {
+        "console": {"class": "logging.StreamHandler", "formatter": "game"},
+    },
+    "loggers": {
+        "game": {"handlers": ["console"], "level": GAME_LOG_LEVEL, "propagate": False},
+    },
+}

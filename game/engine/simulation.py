@@ -3,6 +3,7 @@
 Pure Python (no Django). The whole state fits in a dict, so Django can keep it
 in the session and the evaluation can play games without a browser.
 """
+import logging
 import random
 from dataclasses import asdict, dataclass, field
 
@@ -10,6 +11,8 @@ from . import config
 
 DISTRICTS_BY_KEY = {d["key"]: d for d in config.DISTRICTS}
 CENTRES_BY_KEY = {c["key"]: c for c in config.COOLING_CENTRES}
+
+log = logging.getLogger(__name__)  # "game.engine.simulation"
 
 # Best possible points in one hour: every district powered (85 with the default data).
 MAX_POINTS_PER_HOUR = sum(d["population"] // config.PEOPLE_PER_POINT for d in config.DISTRICTS)
@@ -151,15 +154,23 @@ class GameState:
         }
         self.history.append(result)
         self.last_demand = demand
+        cut = [key for key, on in self.powered.items() if not on]
+        log.info("seed %s day %s %s:00 load %.1f/%s MW cut=%s centres=%s points %+d score %d%s",
+                 self.seed, self.day, self.hour, load, capacity, cut or "-", centres or "-",
+                 points, self.score, " BLACKOUT" if blackout else "")
+        for message in messages:
+            log.info("  %s", message)
 
         # 4. Move the clock and check the end of the game.
         self._advance_clock()
         if self.blackouts >= config.MAX_BLACKOUTS:
             self.finished, self.won = True, False
             messages.append("Game over: 3 blackouts.")
+            log.warning("seed %s game over: %d blackouts, score %d", self.seed, self.blackouts, self.score)
         elif self.day > self.num_days:
             self.finished, self.won = True, True
             messages.append("You kept Buea running through the heatwave!")
+            log.info("seed %s game won: score %d, %d star(s)", self.seed, self.score, self.stars())
         return result
 
     def _district_points(self, messages):
