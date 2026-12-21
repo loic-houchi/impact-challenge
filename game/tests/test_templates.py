@@ -252,6 +252,11 @@ class AiPanelTests(PageTestCase):
         self.assertContains(response, response.context["advice"]["explanation"])
         self.assertContains(response, "Apply AI plan")
 
+    def test_forecast_line_has_no_error_margin(self):
+        response = self.open_page()
+        forecast = response.context["advice"]["forecast"]
+        self.assertContains(response, f'<div class="ai-forecast">Forecast: {forecast} MW</div>', html=True)
+
     def test_no_cuts_needed_text(self):
         response = self.open_page()
         if not response.context["advice"]["cuts"]:
