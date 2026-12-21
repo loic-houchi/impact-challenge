@@ -49,3 +49,29 @@ class ViewTests(TestCase):
         self.assertTrue(response.context["won"])
         self.assertEqual(response.context["day"], 1)
         self.assertGreaterEqual(response.context["stars"], 1)
+
+
+class AiViewTests(TestCase):
+    def test_page_shows_ai_advice(self):
+        advice = self.client.get(reverse("game:play")).context["advice"]
+        self.assertIn("Forecast 12:00", advice["explanation"])
+
+    def test_apply_advice_sets_the_plan(self):
+        self.client.get(reverse("game:play"))
+        session = self.client.session
+        state = session[SESSION_KEY]
+        state["day"], state["hour"] = 5, 20  # the AI must cut here
+        session[SESSION_KEY] = state
+        session.save()
+        self.client.post(reverse("game:apply_advice"))
+        self.assertIn(False, self.client.session[SESSION_KEY]["powered"].values())
+
+    def test_auto_mode_plays_a_demo_game_without_blackout(self):
+        self.client.post(reverse("game:new"), {"mode": "demo"})
+        self.client.post(reverse("game:toggle_auto"))
+        for _ in range(12):
+            self.client.post(reverse("game:next_hour"))
+        response = self.client.get(reverse("game:play"))
+        self.assertTrue(response.context["auto_mode"])
+        self.assertTrue(response.context["finished"])
+        self.assertTrue(response.context["won"])

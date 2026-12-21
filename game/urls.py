@@ -12,5 +12,7 @@ urlpatterns = [
     path("district/<str:key>/", views.ToggleDistrictView.as_view(), name="toggle_district"),
     path("centre/<str:key>/", views.ToggleCentreView.as_view(), name="toggle_centre"),
     path("next/", views.NextHourView.as_view(), name="next_hour"),
-    # TODO step 3: apply_advice, toggle_auto
+    # AI advisor
+    path("ai/apply/", views.ApplyAdviceView.as_view(), name="apply_advice"),
+    path("ai/auto/", views.ToggleAutoModeView.as_view(), name="toggle_auto"),
 ]

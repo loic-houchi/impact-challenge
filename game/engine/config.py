@@ -73,3 +73,10 @@ CENTRE_MW = 5                  # load of an open centre (only if its district is
 HEAT_HOURS = range(13, 18)     # 13:00 to 17:00 included
 CENTRE_BONUS = 10              # per working centre, per heat hour
 NO_CENTRE_PENALTY = -10        # heat hour with no working centre
+
+# --- AI advisor ---------------------------------------------------------------
+
+# Safety margin = AI_MARGIN_FACTOR x mean absolute error of the AI's past forecasts.
+AI_MARGIN_FACTOR = 2.0  # tuned with `manage.py evaluate`: 1.5 -> 22 blackouts, 2.0 -> 6, 2.5 -> 3 (lower score)
+# Margin before the AI has any past forecast: share of the forecast total.
+AI_DEFAULT_MARGIN_SHARE = 0.05

@@ -14,9 +14,11 @@ from django.views import View
 from django.views.generic import TemplateView
 
 from game.engine import config
+from game.engine.predictor import advise, apply_plan
 from game.engine.simulation import CENTRES_BY_KEY, DISTRICTS_BY_KEY, GameState
 
 SESSION_KEY = "game_state"
+AUTO_MODE_KEY = "auto_mode"  # True = the AI plays each hour
 
 
 # --- Session helpers ----------------------------------------------------------
@@ -47,11 +49,11 @@ class PlayView(TemplateView):
         context = super().get_context_data(**kwargs)
         state = load_state(self.request)
         save_state(self.request, state)  # keeps the game started by the first visit
-        context.update(build_context(state))
+        context.update(build_context(state, auto_mode=self.request.session.get(AUTO_MODE_KEY, False)))
         return context
 
 
-def build_context(state):
+def build_context(state, auto_mode=False):
     """Turn the GameState into simple values for the template (no game logic in HTML)."""
     last_result = state.history[-1] if state.history else None
     last_load = last_result["load"] if last_result else None
@@ -71,8 +73,8 @@ def build_context(state):
         "finished": state.finished,
         "won": state.won,
         "stars": state.stars(),
-        "auto_mode": False,  # step 3
-        "advice": None,      # step 3
+        "auto_mode": auto_mode,
+        "advice": None if state.finished else advise(state),  # AI forecast + plan + explanation
         "last_result": last_result,
         "districts": [
             {
@@ -145,4 +147,6 @@ class ToggleCentreView(GameActionView):
 
 class NextHourView(GameActionView):
     def act(self, state):
+        if self.request.session.get(AUTO_MODE_KEY, False):
+            apply_plan(state, advise(state))  # auto mode: the AI decides before the hour is played
         state.next_hour()
