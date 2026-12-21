@@ -1,11 +1,66 @@
 {% extends "game/base.html" %}
 {# Main game page. Owner: Nadine. #}
 
+{% block header %}
+  {% include "game/_status_bar.html" %}
+{% endblock %}
+
 {% block content %}
-<h1>Buea Power Manager</h1>
-<p>Game page under construction.</p>
-{# TODO step 2: Buea map (district cards green/red), demand/capacity gauge,
-   day + hour, score, blackouts, cooling centres, "Next hour" button.
-   TODO step 3: AI forecast + explanation panel.
-   TODO: end screen with stars. #}
+{# C6: result of the previous hour, above the map. #}
+{% if last_result %}{% include "game/_last_result.html" %}{% endif %}
+
+{# C8: when the game is finished, the end screen replaces the map and the AI column. #}
+{% if finished %}
+  {% include "game/_end_screen.html" %}
+{% else %}
+<div class="row g-3 h-100">
+  {# Left column: map, gauge, centres, Next hour button (phases 2 and 3). #}
+  <section class="col-lg-8">
+    {# C2: map of Buea. One card per district, 3 columns x 2 rows. Click a card to cut or restore it. #}
+    <div class="row g-3">
+      {% for district in districts %}
+        <div class="col-md-4">
+          {% include "game/_district_card.html" %}
+        </div>
+      {% endfor %}
+    </div>
+
+    {# C3: gauge of last hour's demand over capacity. #}
+    <div class="mt-3">{% include "game/_gauge.html" %}</div>
+
+    {# C4: cooling centres. Each open centre uses +5 MW. #}
+    <div class="game-panel mt-3">
+      <div class="d-flex justify-content-between align-items-baseline mb-2">
+        <span class="panel-title"><i class="bi bi-snow"></i> Cooling centres</span>
+        <span class="small text-secondary">+5 MW each</span>
+      </div>
+      <div class="row g-3">
+        {% for centre in centres %}
+          <div class="col-6">{% include "game/_centre_card.html" %}</div>
+        {% endfor %}
+      </div>
+      {# Heat hours (13:00-17:00): the game takes 10 points if no centre works. There are 2 centres. #}
+      {% if is_heat_hour and not centres.0.working and not centres.1.working %}
+        <div class="alert alert-warning py-1 px-2 mt-2 mb-0">
+          <i class="bi bi-exclamation-triangle"></i> Elderly people are suffering from the heat (-10)
+        </div>
+      {% endif %}
+    </div>
+
+    {# C5: Next hour. A POST form. It is not shown on the end screen. #}
+    <form method="post" action="{% url 'game:next_hour' %}" class="mt-3">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-dark btn-lg w-100 next-hour">
+        {# In auto mode the AI sets the cuts when this is clicked, so the label says it. #}
+        Next hour{% if auto_mode %} (AI plays){% endif %} <i class="bi bi-arrow-right"></i> {{ hour }}:00
+      </button>
+    </form>
+  </section>
+
+  {# Right column: C7 AI advisor panel. #}
+  <aside class="col-lg-4">
+    {% include "game/_ai_panel.html" %}
+  </aside>
+</div>
+{% endif %}
 {% endblock %}

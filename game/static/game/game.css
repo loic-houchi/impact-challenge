@@ -1,1 +1,194 @@
 /* Styles for the game page. Owner: Nadine. */
+
+/* --- Colour tokens: each colour has one fixed meaning in the whole game --- */
+:root {
+  --game-on: #198754;        /* powered district */
+  --game-cut: #dc3545;       /* cut district, blackout */
+  --game-alert: #fd7e14;     /* warning: cut for a long time, no power, gauge near the limit */
+  --game-centre: #0dcaf0;    /* open cooling centre that works */
+  --game-ai: #6f42c1;        /* AI advisor panel */
+  --game-ai-bg: #f3ecfb;
+}
+
+/* --- Page frame: one screen, no scrolling at 1366 x 768 --- */
+body {
+  font-size: 1rem;           /* main text at least 16 px */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.game-bar {
+  background: #fff;
+  border-bottom: 2px solid #212529;
+  padding: 0.5rem 1rem;
+}
+
+.game-main {
+  flex: 1;
+  padding: 1rem;
+}
+
+/* --- Status bar (C1) --- */
+.game-brand {
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #495057;
+}
+
+.stat-value {
+  font-size: 1.5rem;         /* big figures: at least 24 px */
+  font-weight: 700;
+}
+
+.heat-badge {
+  font-weight: 600;
+  color: #842029;
+  background: #fff3cd;
+  border: 1px solid var(--game-alert);
+  border-radius: 0.5rem;
+  padding: 0.25rem 0.6rem;
+}
+
+/* --- District cards (C2) --- */
+.district-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 110px;             /* compact: the gauge and centres must fit below on 768 px */
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.5rem;
+  text-align: left;
+  color: inherit;
+}
+
+.district-card:hover { filter: brightness(0.96); }
+.district-card:focus-visible { outline: 3px solid #212529; outline-offset: 2px; }
+
+.district-card.is-critical { border-width: 4px !important; }
+
+.district-name { font-weight: 700; font-size: 1.05rem; line-height: 1.2; }
+.district-state { font-weight: 800; font-size: 1.25rem; line-height: 1; }
+
+.district-details {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.75rem;
+  font-size: 0.95rem;
+  color: #343a40;
+}
+
+/* Badge sits in the bottom right corner of the card. */
+.district-badge {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.5rem;
+  font-size: 0.85rem;
+}
+
+/* --- Panels: gauge and cooling centres (C3, C4) --- */
+.game-panel {
+  background: #fff;
+  border: 1px solid #ced4da;
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.8rem;
+}
+
+.panel-title { font-weight: 700; }
+.gauge-text { font-size: 1.25rem; font-weight: 700; }
+.gauge { height: 1.1rem; margin-top: 0.35rem; }
+
+.centre-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.5rem;
+}
+
+.centre-card.is-closed { border-color: #adb5bd !important; }
+
+/* --- Next hour button (C5) --- */
+.next-hour { font-weight: 700; font-size: 1.35rem; }
+
+/* --- Result of the previous hour (C6) --- */
+.result-points { font-weight: 800; font-size: 1.25rem; }
+.result-strip .alert { font-size: 0.95rem; }
+
+/* Blackout alert: thick border so it stands out even without colour. */
+.result-blackout { border: 3px solid var(--game-cut); padding: 0.5rem 1rem; }
+
+/* --- End screen (C8) --- */
+.end-card {
+  max-width: 640px;
+  margin: 1.5rem auto;
+  padding: 2rem;
+  background: #fff;
+  border: 3px solid;
+  border-radius: 0.75rem;
+}
+.end-card.is-won { border-color: var(--game-on); }
+.end-card.is-lost { border-color: var(--game-cut); }
+.end-title { font-size: 2rem; font-weight: 800; }
+.end-stars { font-size: 3rem; color: #f5b301; line-height: 1.2; }
+.end-score { font-size: 1.75rem; font-weight: 700; margin-top: 0.75rem; }
+
+/* --- AI advisor panel (C7): light purple so it reads as separate from the game --- */
+.ai-panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--game-ai-bg);
+  border: 2px solid var(--game-ai);
+  border-radius: 0.5rem;
+  padding: 0.8rem 1rem;
+  /* never taller than the screen below the top bar: the explanation scrolls instead of the page */
+  max-height: calc(100vh - 100px);
+}
+.ai-title { font-weight: 800; font-size: 1.25rem; color: var(--game-ai); }
+.ai-forecast { font-weight: 700; font-size: 1.35rem; }
+.ai-cuts { margin: 0.2rem 0; padding-left: 1.2rem; }
+.ai-explanation {
+  flex: 1 1 auto;
+  min-height: 4rem;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #d9c9ee;
+  border-radius: 0.4rem;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.95rem;
+}
+.ai-button { background: var(--game-ai); border-color: var(--game-ai); color: #fff; font-weight: 700; }
+.ai-button:hover { background: #59359a; color: #fff; }
+
+/* --- Keyboard use: every button shows a clear outline when reached with Tab --- */
+.btn:focus-visible,
+.district-card:focus-visible {
+  outline: 3px solid #212529;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #fff;   /* white halo so the outline stays visible on dark and coloured backgrounds */
+}
+
+/* --- Motion: short colour fades only, and none for people who ask for less motion --- */
+@media (prefers-reduced-motion: no-preference) {
+  .district-card,
+  .centre-card,
+  .btn {
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+  }
+}
