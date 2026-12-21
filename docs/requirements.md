@@ -37,15 +37,15 @@ Until the engine exists, Nadine can build the page with fake data passed from th
 
 | Code | Requirement | Status |
 |---|---|---|
-| M1 | Playable game loop (start, input, goal, win/lose or score), shown live | ☐ |
-| M2 | AI component that changes the gameplay (prediction + planning) | ☐ |
-| M3 | Evaluation: AI vs baseline, one clear number | ☐ |
+| M1 | Playable game loop (start, input, goal, win/lose or score), shown live | Engine + views done; waiting for the UI page (Nadine) |
+| M2 | AI component that changes the gameplay (prediction + planning) | ☑ `game/engine/predictor.py` |
+| M3 | Evaluation: AI vs baseline, one clear number | ☑ `manage.py evaluate`: AI 6 blackouts / 20 games vs 60 for the rotation |
 | M4 | Architecture diagram | ☑ `docs/architecture.png` |
-| M5 | Short README (setup, AI, evaluation, roles, reuse + licences, AI tools, real problem) | ☐ |
-| S1 | Clean code, tests for core logic, rising difficulty (days 1→5) | ☐ |
-| S2 | Game shows why the AI decided | ☐ |
-| S3 | Config separated from code (`config.py`), logging, design notes | ☐ |
-| S4 | Automation tools (Claude Code, Django tests) | ☐ |
+| M5 | Short README (setup, AI, evaluation, roles, reuse + licences, AI tools, real problem) | ☑ (update controls if the UI changes) |
+| S1 | Clean code, tests for core logic, rising difficulty (days 1→5) | ☑ 39 tests |
+| S2 | Game shows why the AI decided | AI explanation done; to display in the AI panel (Nadine) |
+| S3 | Config separated from code (`config.py`), logging, design notes | Config + design notes in README done; no logging yet |
+| S4 | Automation tools (Claude Code, Django tests) | ☑ |
 | S5 | Interfaces to other systems | optional |
 
 ## Technical spec (summary)
