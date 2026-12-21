@@ -8,9 +8,13 @@ In this turn-based game the player is the grid operator: each hour they choose w
 
 HTL Team (Tchoula Houchi Loic Ryan & Nadine Abla) · AI Game Jam 2026/27 · Scenario B – Heatwave & Energy.
 
+**Repository:** https://github.com/loic-houchi/impact-challenge
+
 ## Setup and controls
 
 ```bash
+git clone https://github.com/loic-houchi/impact-challenge.git
+cd impact-challenge
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
