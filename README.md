@@ -107,6 +107,9 @@ Chart.js is already loaded in the dashboard. Put your scripts in `{% block extra
 - Make small commits and merge into `main` often.
 - Tell the team before changing `models.py` or `settings.py`, to avoid conflicts.
 - Never commit `.env` or `db.sqlite3`.
+- Split for the jam: Loic works in `game/engine/` (engine + AI), Nadine works in `game/templates/` and `static/` (UI). Separate folders mean fewer merge conflicts.
+
+Jam documents are in [docs/](docs/): game rules (`game_rules.pdf`), architecture diagram (`architecture.png`) and the challenge brief photos.
 
 ## Resources used
 
