@@ -127,6 +127,13 @@ body {
 /* --- Next hour button (C5) --- */
 .next-hour { font-weight: 700; font-size: 1.35rem; }
 
+/* --- Result of the previous hour (C6) --- */
+.result-points { font-weight: 800; font-size: 1.25rem; }
+.result-strip .alert { font-size: 0.95rem; }
+
+/* Blackout alert: thick border so it stands out even without colour. */
+.result-blackout { border: 3px solid var(--game-cut); padding: 0.5rem 1rem; }
+
 /* --- Temporary boxes, removed as the next phases fill the page --- */
 .placeholder-box {
   border: 2px dashed #adb5bd;

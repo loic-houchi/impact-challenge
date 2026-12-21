@@ -6,6 +6,9 @@
 {% endblock %}
 
 {% block content %}
+{# C6: result of the previous hour, above the map. #}
+{% if last_result %}{% include "game/_last_result.html" %}{% endif %}
+
 <div class="row g-3 h-100">
   {# Left column: map, gauge, centres, Next hour button (phases 2 and 3). #}
   <section class="col-lg-8">
