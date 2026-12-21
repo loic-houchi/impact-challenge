@@ -17,7 +17,38 @@
         </div>
       {% endfor %}
     </div>
-    <div class="placeholder-box mt-3">Gauge, cooling centres and Next hour button come next.</div>
+
+    {# C3: gauge of last hour's demand over capacity. #}
+    <div class="mt-3">{% include "game/_gauge.html" %}</div>
+
+    {# C4: cooling centres. Each open centre uses +5 MW. #}
+    <div class="game-panel mt-3">
+      <div class="d-flex justify-content-between align-items-baseline mb-2">
+        <span class="panel-title"><i class="bi bi-snow"></i> Cooling centres</span>
+        <span class="small text-secondary">+5 MW each</span>
+      </div>
+      <div class="row g-3">
+        {% for centre in centres %}
+          <div class="col-6">{% include "game/_centre_card.html" %}</div>
+        {% endfor %}
+      </div>
+      {# Heat hours (13:00-17:00): the game takes 10 points if no centre works. There are 2 centres. #}
+      {% if is_heat_hour and not centres.0.working and not centres.1.working %}
+        <div class="alert alert-warning py-1 px-2 mt-2 mb-0">
+          <i class="bi bi-exclamation-triangle"></i> Elderly people are suffering from the heat (-10)
+        </div>
+      {% endif %}
+    </div>
+
+    {# C5: Next hour. A POST form, hidden once the game is finished. #}
+    {% if not finished %}
+      <form method="post" action="{% url 'game:next_hour' %}" class="mt-3">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-dark btn-lg w-100 next-hour">
+          Next hour <i class="bi bi-arrow-right"></i> {{ hour }}:00
+        </button>
+      </form>
+    {% endif %}
   </section>
 
   {# Right column: AI advisor panel (phase 6). #}

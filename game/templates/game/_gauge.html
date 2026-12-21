@@ -1,0 +1,22 @@
+{# C3 gauge: demand of the previous hour over the grid capacity. Values come from the view. #}
+<div class="game-panel">
+  <div class="d-flex justify-content-between align-items-baseline">
+    <span class="panel-title"><i class="bi bi-speedometer2"></i> Last hour's demand</span>
+    {% if last_load is not None %}
+      <span class="gauge-text">{{ last_load }} / {{ capacity }} MW</span>
+    {% else %}
+      <span class="gauge-text">No data yet</span>
+    {% endif %}
+  </div>
+
+  {# The bar is clipped at 100 percent by the .progress box, so a blackout fills it completely. #}
+  <div class="progress gauge" role="progressbar" aria-label="Demand over capacity"
+       aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ load_percent|default:0 }}">
+    {% if last_load is not None %}
+      <div class="progress-bar {% if last_load > capacity %}bg-danger{% elif load_percent >= 90 %}bg-warning{% else %}bg-success{% endif %}"
+           style="width: {{ load_percent }}%"></div>
+    {% endif %}
+  </div>
+
+  <div class="small text-secondary mt-1">You only see last hour's demand. The next hour is unknown.</div>
+</div>

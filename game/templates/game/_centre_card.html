@@ -1,0 +1,19 @@
+{# C4 cooling centre. Three states: closed (grey), open and working (blue), open but district cut (orange). #}
+<div class="centre-card border {% if not centre.open %}is-closed bg-body-secondary{% elif centre.working %}is-working bg-info-subtle border-info{% else %}is-nopower bg-warning-subtle border-warning{% endif %}">
+  <div>
+    <div class="fw-bold">{{ centre.name }}</div>
+    <div class="small text-secondary">Powered by {{ centre.district_name }}</div>
+    <div class="small fw-semibold">
+      {% if not centre.open %}Closed
+      {% elif centre.working %}Protecting people, +10 pts
+      {% else %}No power{% endif %}
+    </div>
+  </div>
+
+  <form method="post" action="{% url 'game:toggle_centre' centre.key %}">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-sm {% if centre.open %}btn-outline-dark{% else %}btn-dark{% endif %}">
+      {% if centre.open %}Close{% else %}Open{% endif %}
+    </button>
+  </form>
+</div>

@@ -100,6 +100,33 @@ body {
   font-size: 0.85rem;
 }
 
+/* --- Panels: gauge and cooling centres (C3, C4) --- */
+.game-panel {
+  background: #fff;
+  border: 1px solid #ced4da;
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.8rem;
+}
+
+.panel-title { font-weight: 700; }
+.gauge-text { font-size: 1.25rem; font-weight: 700; }
+.gauge { height: 1.1rem; margin-top: 0.35rem; }
+
+.centre-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.5rem;
+}
+
+.centre-card.is-closed { border-color: #adb5bd !important; }
+
+/* --- Next hour button (C5) --- */
+.next-hour { font-weight: 700; font-size: 1.35rem; }
+
 /* --- Temporary boxes, removed as the next phases fill the page --- */
 .placeholder-box {
   border: 2px dashed #adb5bd;
