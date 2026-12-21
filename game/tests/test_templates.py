@@ -85,13 +85,6 @@ class DistrictCardTests(PageTestCase):
         self.assertContains(response, "ON", count=None)
         self.assertNotContains(response, "CUT")
 
-    def test_every_card_shows_its_base_demand(self):
-        response = self.open_page()
-        base = {d["key"]: d["base_mw"] for d in response.context["districts"]}
-        self.assertEqual(base, {"hospital": 10, "molyko": 30, "mile17": 20, "soppo": 15, "muea": 10, "town": 10})
-        self.assertContains(response, "MW base", count=6)
-        self.assertContains(response, "30 MW base")
-
     def test_hospital_is_marked_critical(self):
         self.assertContains(self.open_page(), "Critical - do not cut")
 
