@@ -1,0 +1,48 @@
+{# C1 status bar: brand, game numbers and the new game buttons. All values come from the view. #}
+<div class="d-flex align-items-center gap-4 flex-wrap">
+  <span class="game-brand"><i class="bi bi-lightning-charge"></i> Buea Power Manager</span>
+
+  <div class="stat">
+    <span class="stat-label">Day</span>
+    <span class="stat-value">{{ day }}/{{ num_days }}</span>
+  </div>
+
+  <div class="stat">
+    <span class="stat-label">Hour</span>
+    <span class="stat-value">{{ hour }}:00</span>
+  </div>
+
+  {% if is_heat_hour %}
+    {# Heat hours (13:00-17:00): icon plus a word, never the icon alone. #}
+    <span class="heat-badge"><i class="bi bi-thermometer-sun"></i> Heat hour</span>
+  {% endif %}
+
+  <div class="stat">
+    <span class="stat-label">Score</span>
+    <span class="stat-value">{{ score }}</span>
+  </div>
+
+  <div class="stat">
+    <span class="stat-label">Blackouts</span>
+    <span class="stat-value {% if blackouts %}text-danger{% endif %}">{{ blackouts }}/{{ max_blackouts }}</span>
+  </div>
+
+  <div class="stat">
+    <span class="stat-label">Capacity</span>
+    <span class="stat-value">{{ capacity }} MW</span>
+  </div>
+
+  {# New game buttons: POST forms (they change the game), mode tells the view which game to start. #}
+  <div class="ms-auto d-flex gap-2">
+    <form method="post" action="{% url 'game:new' %}">
+      {% csrf_token %}
+      <input type="hidden" name="mode" value="full">
+      <button type="submit" class="btn btn-outline-dark">New game</button>
+    </form>
+    <form method="post" action="{% url 'game:new' %}">
+      {% csrf_token %}
+      <input type="hidden" name="mode" value="demo">
+      <button type="submit" class="btn btn-outline-dark">Demo (1 day)</button>
+    </form>
+  </div>
+</div>

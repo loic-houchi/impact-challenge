@@ -1,1 +1,72 @@
 /* Styles for the game page. Owner: Nadine. */
+
+/* --- Colour tokens: each colour has one fixed meaning in the whole game --- */
+:root {
+  --game-on: #198754;        /* powered district */
+  --game-cut: #dc3545;       /* cut district, blackout */
+  --game-alert: #fd7e14;     /* warning: cut for a long time, no power, gauge near the limit */
+  --game-centre: #0dcaf0;    /* open cooling centre that works */
+  --game-ai: #6f42c1;        /* AI advisor panel */
+  --game-ai-bg: #f3ecfb;
+}
+
+/* --- Page frame: one screen, no scrolling at 1366 x 768 --- */
+body {
+  font-size: 1rem;           /* main text at least 16 px */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.game-bar {
+  background: #fff;
+  border-bottom: 2px solid #212529;
+  padding: 0.5rem 1rem;
+}
+
+.game-main {
+  flex: 1;
+  padding: 1rem;
+}
+
+/* --- Status bar (C1) --- */
+.game-brand {
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #495057;
+}
+
+.stat-value {
+  font-size: 1.5rem;         /* big figures: at least 24 px */
+  font-weight: 700;
+}
+
+.heat-badge {
+  font-weight: 600;
+  color: #842029;
+  background: #fff3cd;
+  border: 1px solid var(--game-alert);
+  border-radius: 0.5rem;
+  padding: 0.25rem 0.6rem;
+}
+
+/* --- Temporary boxes, removed as the next phases fill the page --- */
+.placeholder-box {
+  border: 2px dashed #adb5bd;
+  border-radius: 0.5rem;
+  padding: 2rem;
+  color: #495057;
+  height: 100%;
+}

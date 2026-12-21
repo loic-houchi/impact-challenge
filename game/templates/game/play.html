@@ -1,11 +1,20 @@
 {% extends "game/base.html" %}
 {# Main game page. Owner: Nadine. #}
 
+{% block header %}
+  {% include "game/_status_bar.html" %}
+{% endblock %}
+
 {% block content %}
-<h1>Buea Power Manager</h1>
-<p>Game page under construction.</p>
-{# TODO step 2: Buea map (district cards green/red), demand/capacity gauge,
-   day + hour, score, blackouts, cooling centres, "Next hour" button.
-   TODO step 3: AI forecast + explanation panel.
-   TODO: end screen with stars. #}
+<div class="row g-3 h-100">
+  {# Left column: map, gauge, centres, Next hour button (phases 2 and 3). #}
+  <section class="col-lg-8">
+    <div class="placeholder-box">Map of Buea, gauge, cooling centres and Next hour button come next.</div>
+  </section>
+
+  {# Right column: AI advisor panel (phase 6). #}
+  <aside class="col-lg-4">
+    <div class="placeholder-box">AI advisor panel comes later.</div>
+  </aside>
+</div>
 {% endblock %}
