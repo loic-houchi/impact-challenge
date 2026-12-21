@@ -134,6 +134,21 @@ body {
 /* Blackout alert: thick border so it stands out even without colour. */
 .result-blackout { border: 3px solid var(--game-cut); padding: 0.5rem 1rem; }
 
+/* --- End screen (C8) --- */
+.end-card {
+  max-width: 640px;
+  margin: 1.5rem auto;
+  padding: 2rem;
+  background: #fff;
+  border: 3px solid;
+  border-radius: 0.75rem;
+}
+.end-card.is-won { border-color: var(--game-on); }
+.end-card.is-lost { border-color: var(--game-cut); }
+.end-title { font-size: 2rem; font-weight: 800; }
+.end-stars { font-size: 3rem; color: #f5b301; line-height: 1.2; }
+.end-score { font-size: 1.75rem; font-weight: 700; margin-top: 0.75rem; }
+
 /* --- Temporary boxes, removed as the next phases fill the page --- */
 .placeholder-box {
   border: 2px dashed #adb5bd;

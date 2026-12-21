@@ -2,7 +2,7 @@
 {% if last_result.blackout %}
   {# Blackout: one big red alert that cannot be missed. The first message is the engine's blackout text. #}
   <div class="alert alert-danger result-blackout d-flex align-items-center gap-3 mb-2" role="alert">
-    <i class="bi bi-lightning-slash fs-2"></i>
+    <i class="bi bi-power fs-2"></i>
     <div>
       <div class="fw-bold fs-5">BLACKOUT at {{ last_result.hour }}:00 ({{ last_result.points }} points)</div>
       {% for message in last_result.messages|slice:":1" %}<div>{{ message }}</div>{% endfor %}

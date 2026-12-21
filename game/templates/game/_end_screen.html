@@ -1,0 +1,34 @@
+{# C8 end screen. Replaces the map and the AI column when the game is finished. #}
+<div class="end-card text-center {% if won %}is-won{% else %}is-lost{% endif %}">
+  {% if won %}
+    <h1 class="end-title"><i class="bi bi-trophy"></i> Buea survived the heatwave!</h1>
+    {# Stars: always 3 icons, filled up to the number sent by the view. A word is shown too. #}
+    <div class="end-stars" role="img" aria-label="{{ stars }} out of 3 stars">
+      <i class="bi {% if stars >= 1 %}bi-star-fill{% else %}bi-star{% endif %}"></i>
+      <i class="bi {% if stars >= 2 %}bi-star-fill{% else %}bi-star{% endif %}"></i>
+      <i class="bi {% if stars >= 3 %}bi-star-fill{% else %}bi-star{% endif %}"></i>
+    </div>
+    <div class="fw-semibold">{{ stars }} / 3 stars</div>
+  {% else %}
+    <h1 class="end-title"><i class="bi bi-power"></i> Game over: {{ max_blackouts }} blackouts</h1>
+  {% endif %}
+
+  <div class="end-score">Final score: {{ score }}</div>
+  <div class="text-secondary">
+    Blackouts: {{ blackouts }}/{{ max_blackouts }} &middot; Game seed: {{ seed }}
+  </div>
+
+  {# Both buttons start a new game: a POST form with a hidden mode, like the buttons in the top bar. #}
+  <div class="d-flex justify-content-center gap-3 mt-4">
+    <form method="post" action="{% url 'game:new' %}">
+      {% csrf_token %}
+      <input type="hidden" name="mode" value="full">
+      <button type="submit" class="btn btn-dark btn-lg">Play again</button>
+    </form>
+    <form method="post" action="{% url 'game:new' %}">
+      {% csrf_token %}
+      <input type="hidden" name="mode" value="demo">
+      <button type="submit" class="btn btn-outline-dark btn-lg">Demo (1 day)</button>
+    </form>
+  </div>
+</div>

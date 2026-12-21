@@ -9,6 +9,10 @@
 {# C6: result of the previous hour, above the map. #}
 {% if last_result %}{% include "game/_last_result.html" %}{% endif %}
 
+{# C8: when the game is finished, the end screen replaces the map and the AI column. #}
+{% if finished %}
+  {% include "game/_end_screen.html" %}
+{% else %}
 <div class="row g-3 h-100">
   {# Left column: map, gauge, centres, Next hour button (phases 2 and 3). #}
   <section class="col-lg-8">
@@ -43,15 +47,13 @@
       {% endif %}
     </div>
 
-    {# C5: Next hour. A POST form, hidden once the game is finished. #}
-    {% if not finished %}
-      <form method="post" action="{% url 'game:next_hour' %}" class="mt-3">
-        {% csrf_token %}
-        <button type="submit" class="btn btn-dark btn-lg w-100 next-hour">
-          Next hour <i class="bi bi-arrow-right"></i> {{ hour }}:00
-        </button>
-      </form>
-    {% endif %}
+    {# C5: Next hour. A POST form. It is not shown on the end screen. #}
+    <form method="post" action="{% url 'game:next_hour' %}" class="mt-3">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-dark btn-lg w-100 next-hour">
+        Next hour <i class="bi bi-arrow-right"></i> {{ hour }}:00
+      </button>
+    </form>
   </section>
 
   {# Right column: AI advisor panel (phase 6). #}
@@ -59,4 +61,5 @@
     <div class="placeholder-box">AI advisor panel comes later.</div>
   </aside>
 </div>
+{% endif %}
 {% endblock %}
