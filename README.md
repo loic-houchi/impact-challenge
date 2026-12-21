@@ -1,6 +1,10 @@
 # Buea Power Manager
 
-During heatwaves in Buea (Cameroon), electricity demand exceeds what the grid can supply and districts are cut in turn (délestage). In this turn-based game the player is the grid operator: each hour they choose which districts to cut and which cooling centres to open, to protect the hospital and vulnerable people without causing a blackout.
+**Real problem:** during heatwaves in Buea (Cameroon), electricity demand exceeds what the grid can supply, so districts are cut in turn (délestage) and the hospital and vulnerable people are put at risk.
+
+In this turn-based game the player is the grid operator: each hour they choose which districts to cut and which cooling centres to open, to protect the hospital and vulnerable people without causing a blackout. An AI advisor forecasts the coming hour and proposes a plan.
+
+**Who it is for:** students and residents of Buea, to understand why délestage happens and why it is hard to make it fair; and as a training tool for junior grid operators.
 
 HTL Team (Tchoula Houchi Loic Ryan & Nadine Abla) · AI Game Jam 2026/27 · Scenario B – Heatwave & Energy.
 
@@ -45,9 +49,14 @@ Without a browser: `python -m game.engine.play_terminal --demo` (numbers cut/res
 | `game/engine/predictor.py` | AI advisor: demand forecast, cut plan, explanation |
 | `game/engine/baseline.py` | Baselines used for comparison: rotation and greedy |
 | `game/engine/evaluation.py` | Plays the same games with each strategy, without display |
-| `game/views/` (`game_view.py`, `ai_view.py`), `game/urls.py` | Class-based Django views: read the state from the session, call the engine, render |
+| `game/engine/play_terminal.py` | Plays the engine in the terminal (testing without a browser) |
+| `game/views/game_view.py` | Class-based views of the game loop: read the state from the session, call the engine, render |
+| `game/views/ai_view.py` | Views of the AI advisor: apply the AI plan, auto mode |
+| `game/urls.py` | Routes of the page and of the player's actions |
 | `game/templates/game/` | Game page (HTML + Bootstrap) |
-| `game/management/commands/evaluate.py` | Headless evaluation |
+| `game/management/commands/evaluate.py` | `manage.py evaluate`: prints the AI vs baselines table |
+| `game/tests/` | Tests of the engine, AI, baselines and views (`manage.py test game`) |
+| `config/` | Django settings and root URL |
 
 `game/engine/` is pure Python (no Django import), so it can be tested and evaluated without a browser.
 
@@ -91,8 +100,8 @@ Why the greedy baseline fails: demand rises during the afternoon and the evening
 
 | Member | Role |
 |---|---|
-| Loic | Game engine and AI (`game/engine/`, tests, evaluation) |
-| Nadine | Templates and user interface (`game/templates/`, `game/static/`) |
+| Loic | Game engine and rules, AI advisor, baselines and evaluation, Django views and URLs, tests, README |
+| Nadine | User interface: page layout, district map, gauge, cooling centres, AI panel, end screen (`game/templates/`, `game/static/`) |
 
 Work rules: one branch per feature, small commits, merge into `main` often. Tell the other person before changing `game/views/`, `urls.py` or `config/settings.py`. Never commit `.env` or `db.sqlite3`.
 
@@ -107,6 +116,8 @@ Detailed requirements and checklist: [docs/requirements.md](docs/requirements.md
 | python-dotenv | BSD-3-Clause | Reads the `.env` file |
 | Bootstrap 5.3.3 | MIT | Page layout |
 | Bootstrap Icons 1.13.2 | MIT | Icons |
+| Pre-trained models | – | None: the AI is our own code (statistics + search) |
+| Django documentation | BSD-3-Clause | Tutorial reference for class-based views and sessions |
 | Claude Code (Anthropic) | – | AI coding assistant: helped write the engine, AI, tests and documents; every part was reviewed and can be explained by the team |
 
 ## Limits, risks, next steps
